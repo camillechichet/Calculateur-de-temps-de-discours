@@ -1,4 +1,3 @@
-import math
 import re
 from typing import Dict
 
@@ -14,18 +13,18 @@ st.set_page_config(
 
 # Paramètres métier
 DEBITS_MOTS_PAR_MINUTE: Dict[str, int] = {
-    "Discours": 140,
+    "Discours": 135,
     "Facecam": 170,
 }
 
 MARGES_DISCOURS: Dict[str, float] = {
     "Aucune marge": 0.00,
-    "Marge légère (+15 %)": 0.15,
-    "Marge standard (+25 %)": 0.25,
-    "Marge forte (+33 %)": 0.33,
+    "Marge légère (+20 %)": 0.20,
+    "Marge standard (+35 %)": 0.35,
+    "Marge forte (+50 %)": 0.50,
 }
 
-# Motifs de comptage robustes : gèrent accents, apostrophes et traits d'union.
+# Motif de comptage robuste : gère accents, apostrophes et traits d'union
 WORD_PATTERN = re.compile(
     r"\b[\wÀ-ÖØ-öø-ÿ]+(?:[-’'][\wÀ-ÖØ-öø-ÿ]+)*\b",
     flags=re.UNICODE,
